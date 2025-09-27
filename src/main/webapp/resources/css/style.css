@@ -1,0 +1,546 @@
+/* ===== Global Reset and Base Styles ===== */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	background: url('/resources/images/background.jpeg') no-repeat center center fixed;
+	background-size: cover;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+/* ===== Layout Container ===== */
+.page-container {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+/* ===== Header Styling ===== */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;  /* Push logo left, nav right */
+	background-color: #232f3e;
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logo on left */
+.header img.logo {
+    height: 40px;
+}
+
+/* Navigation menu on right */
+.nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+/* Nav link styles */
+.nav-links a {
+	color: #ccc;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.nav-links a:hover {
+    background-color: #37475a;
+}
+
+
+/* ===== Footer Styling ===== */
+.footer {
+	background-color: #232f3e;
+	color: #ccc;
+	text-align: center;
+	padding: 20px 10px;
+	font-size: 14px;
+	margin-top: auto;
+}
+
+.footer a {
+	color: #ffa500;
+	text-decoration: none;
+	margin: 0 8px;
+}
+
+.footer a:hover {
+	text-decoration: underline;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+	.header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.nav-links {
+		flex-direction: column;
+		width: 100%;
+		margin-top: 10px;
+	}
+}
+
+/* ===== Auth Forms: Login & Sign-Up ===== */
+.form-container {
+	width: 90%;
+	max-width: 400px;
+	background: rgba(255, 255, 255, 0.95);
+	padding: 30px 25px;
+	margin: 50px auto;
+	border-radius: 12px;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Headings */
+.form-container h2 {
+	text-align: center;
+	margin-bottom: 25px;
+	color: #232f3e;
+	font-size: 1.6rem;
+}
+
+/* Form structure */
+.form-container form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+/* Labels */
+.form-container label {
+	font-size: 0.95rem;
+	color: #444;
+	margin-bottom: 3px;
+}
+
+/* Inputs */
+.form-container input[type="text"],
+.form-container input[type="number"],
+.form-container input[type="password"],
+.form-container input[type="email"] {
+	padding: 10px 12px;
+	font-size: 1rem;
+	border-radius: 6px;
+	border: 1px solid #ccc;
+	width: 100%;
+	transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-container input:focus {
+	border-color: #ffa500;
+	box-shadow: 0 0 6px rgba(255, 165, 0, 0.4);
+}
+
+/* Submit / Button */
+.form-container button,
+.form-container input[type="submit"] {
+	padding: 12px;
+	font-size: 1rem;
+	border: none;
+	border-radius: 6px;
+	background-color: #ffa500;
+	color: white;
+	cursor: pointer;
+	transition: background-color 0.3s ease;
+}
+
+.form-container button:hover,
+.form-container input[type="submit"]:hover {
+	background-color: #ff8c00;
+}
+
+/* Small screen optimization */
+@media (max-width: 600px) {
+	.form-container {
+		width: 92%;
+		padding: 20px 15px;
+	}
+
+	.form-container h2 {
+		font-size: 1.4rem;
+	}
+
+	.form-container input,
+	.form-container button {
+		font-size: 0.95rem;
+		padding: 10px;
+	}
+}
+
+/* Grid layout */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Card */
+.product-card {
+    background: #fff;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    text-align: center;
+}
+
+.product-card:hover {
+    transform: scale(1.02);
+}
+
+.product-card img {
+    max-width: 100%;
+    height: 200px;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+/* Product Text Styles */
+.product-name {
+    font-size: 1.2rem;
+    margin: 10px 0;
+    font-weight: bold;
+    color: #333;
+}
+
+.price {
+    color: #e91e63;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.category {
+    font-size: 0.95rem;
+    color: #0077cc;
+    margin-bottom: 5px;
+}
+
+.quantity {
+    font-size: 0.9rem;
+    color: #666;
+}
+.btn-addToCart {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 14px;
+    background-color: #28a745;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-addToCart:hover {
+    background-color: #218838;
+}
+.btn-shop-product {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: transparent;
+    color: #e60000;
+    border: 2px solid #e60000;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.btn-shop-product:hover {
+    background-color: #e60000;
+    color: white;
+}
+
+.btn-shop-wrapper {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* bill.css */
+
+.bill-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #ffffffdd;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.bill-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    font-size: 28px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.bill-info p {
+    font-size: 18px;
+    margin: 8px 0;
+    color: #444;
+}
+
+.bill-info strong {
+    color: #2c3e50;
+}
+
+.bill-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.bill-table th,
+.bill-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.bill-table th {
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.bill-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.bill-table tr:hover {
+    background-color: #eef;
+    transition: 0.3s ease-in-out;
+}
+
+@media screen and (max-width: 600px) {
+    .bill-container {
+        padding: 15px;
+    }
+
+    .bill-info p {
+        font-size: 16px;
+    }
+
+    .bill-table th,
+    .bill-table td {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .bill-container h2 {
+        font-size: 22px;
+    }
+}
+/* add-product.css */
+
+.add-product-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffffef;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.add-product-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    font-size: 26px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.add-product-container table {
+    width: 100%;
+}
+
+.add-product-container td {
+    padding: 10px;
+}
+
+.add-product-container label {
+    font-weight: 600;
+    color: #333;
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+.add-product-container input[type="text"],
+.add-product-container input[type="number"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    transition: border-color 0.3s;
+}
+
+.add-product-container input[type="text"]:focus,
+.add-product-container input[type="number"]:focus {
+    border-color: #2c3e50;
+    outline: none;
+}
+
+.add-product-container input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background-color: #2c3e50;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-product-container input[type="submit"]:hover {
+    background-color: #1a242f;
+}
+
+@media screen and (max-width: 500px) {
+    .add-product-container {
+        padding: 20px;
+    }
+
+    .add-product-container h2 {
+        font-size: 22px;
+    }
+
+    .add-product-container input,
+    .add-product-container input[type="submit"] {
+        font-size: 14px;
+    }
+}
+.btn-shop-product {
+    display: inline-block;
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #2c3e50;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-shop-product:hover {
+    background-color: #1a242f;
+    transform: scale(1.05);
+    cursor: pointer;
+}
+/* list-table.css */
+
+/* ===== Container Styling ===== */
+.list-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #ffffffef;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== Headings ===== */
+.list-container h2 {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+/* ===== Table Styling ===== */
+.list-container table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    background-color: #fff;
+}
+
+.list-container th,
+.list-container td {
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.list-container th {
+    background-color: #f4f4f4;
+    color: #2c3e50;
+}
+
+.list-container tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.list-container tr:hover {
+    background-color: #eef;
+    transition: 0.3s ease-in-out;
+}
+
+/* ===== Responsive Styling ===== */
+@media screen and (max-width: 600px) {
+    .list-container table,
+    .list-container thead,
+    .list-container tbody,
+    .list-container th,
+    .list-container td,
+    .list-container tr {
+        display: block;
+        width: 100%;
+    }
+
+    .list-container thead {
+        display: none;
+    }
+
+    .list-container td {
+        padding: 10px;
+        position: relative;
+        border: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .list-container td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: block;
+        color: #333;
+        margin-bottom: 5px;
+    }
+}
+
+
+/* Extra small screens */
+@media (max-width: 400px) {
+	.form-container {
+		margin: 30px 10px;
+		padding: 18px;
+	}
+
+	.form-container h2 {
+		font-size: 1.2rem;
+	}
+}
